@@ -1,0 +1,52 @@
+# Sample data
+records = [
+    {"id": 101, "name": "Lakshmi", "dept": "CSE"},
+    {"id": 102, "name": "Anu", "dept": "ECE"},
+    {"id": 103, "name": "Rahul", "dept": "IT"},
+    {"id": 104, "name": "Kavin", "dept": "CSE"}
+]
+
+# ---------------- PRIMARY INDEX ----------------
+print("PRIMARY INDEX")
+
+primary_index = {}
+
+for position, record in enumerate(records):
+    primary_index[record["id"]] = position
+
+print("Primary Index Table:")
+print(primary_index)
+
+# Search using primary index
+search_id = 103
+
+if search_id in primary_index:
+    pos = primary_index[search_id]
+    print("\nRecord Found:")
+    print(records[pos])
+else:
+    print("Record Not Found")
+
+
+# ---------------- SECONDARY INDEX ----------------
+print("\nSECONDARY INDEX")
+
+secondary_index = {}
+
+for record in records:
+    dept = record["dept"]
+
+    if dept not in secondary_index:
+        secondary_index[dept] = []
+
+    secondary_index[dept].append(record)
+
+print("Secondary Index Table:")
+print(secondary_index)
+
+# Search using secondary index
+search_dept = "CSE"
+
+print("\nStudents in", search_dept, "Department:")
+for student in secondary_index[search_dept]:
+    print(student)
